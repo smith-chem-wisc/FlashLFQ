@@ -20,7 +20,7 @@ This repository is for the stand-alone application of FlashLFQ. FlashLFQ is also
 
 The command-line version of FlashLFQ is cross-platform (Windows, macOS, or Linux). The GUI is Windows-only.
 
-.NET 8 is required for both the command-line and GUI version: https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+.NET 10 is required for both the command-line and GUI version: https://dotnet.microsoft.com/en-us/download/dotnet/10.0
 
 ## Download
 To download FlashLFQ, go [here](https://github.com/smith-chem-wisc/FlashLFQ/releases/latest). Click the FlashLFQ.zip file and extract the contents to a desired location on your computer.
@@ -32,7 +32,7 @@ Alternatively, FlashLFQ is bundled into MetaMorpheus, which can be downloaded [h
 ## Input
 - Tab-separated text file of [MS/MS identifications](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Identification-Input-Formats) (.tsv, .psmtsv., .txt)
 - One or more bottom-up mass spectra files. Supported formats are .raw (Windows/Linux) or .mzML (Windows/Linux/macOS) file formats. You can convert other formats to .mzML using [MSConvert](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Converting-spectral-data-files-with-MSConvert).
-- Direct use of Thermo raw files requires acceptance of a [Thermo License](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Thermo-RawFileReader-Software-License-Ageement). If you would like to process Thermo .raw data files directly, you must agree to the Thermo license. This is accomplished by creating a text file with the name "LicenseAgreements.toml" with the text below. This file should be placed in the same directory as the executable program.
+- Direct use of Thermo raw files requires acceptance of a [Thermo License](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Thermo-RawFileReader-Software-License-Ageement). If you would like to process Thermo .raw data files directly, you must agree to the Thermo license. This is accomplished by creating a text file with the name "LicenceAgreements.toml" with the text below. This file should be placed in the same directory as the executable program.
 
 HasAcceptedThermoLicence = true
 
@@ -48,4 +48,5 @@ The [Wiki](https://github.com/smith-chem-wisc/FlashLFQ/wiki) contains a lot of u
 There are two methods to contact us. You can create a new issue on the [GitHub Issues page](https://github.com/smith-chem-wisc/FlashLFQ/issues) if you are comfortable with your question being public. This helps other people, because it is likely that someone else has the same question. For private correspondance, please email mm_support at chem dot wisc dot edu.
 
 ### Development Version Build Status
-[![Build status](https://ci.appveyor.com/api/projects/status/5mue0eiapbb6gk0u?svg=true)](https://ci.appveyor.com/project/smith-chem-wisc/flashlfq)
+[![Build and Test](https://github.com/smith-chem-wisc/FlashLFQ/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/smith-chem-wisc/FlashLFQ/actions/workflows/main.yml)
+[![Artifacts](https://github.com/smith-chem-wisc/FlashLFQ/actions/workflows/artifacts.yml/badge.svg?branch=master)](https://github.com/smith-chem-wisc/FlashLFQ/actions/workflows/artifacts.yml)

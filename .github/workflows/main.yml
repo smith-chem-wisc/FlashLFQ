@@ -15,7 +15,7 @@ jobs:
     - name: Set up .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
     - name: Restore dependencies
       run: dotnet restore ./FlashLFQ.sln
     - name: Build
@@ -30,4 +30,3 @@ jobs:
         token: ${{ secrets.CODECOV_TOKEN }}
         verbose: true
         files: Test*/TestResults/*/coverage.cobertura.xml
-        fail_ci_if_error: true

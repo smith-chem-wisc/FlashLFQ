@@ -3,6 +3,7 @@ using CommandLine.Text;
 using Easy.Common.Extensions;
 using FlashLFQ;
 using IO.ThermoRawFileReader;
+using MassSpectrometry;
 using MzLibUtil;
 using System;
 using System.Collections.Generic;
@@ -52,6 +53,18 @@ namespace CMD
                     Console.WriteLine("Error: " + e.Message);
                 }
                 return;
+            }
+
+            // .osmtsv identification files contain oligonucleotide (RNA) spectrum matches, so their
+            // presence switches FlashLFQ into RNA mode. An explicit --rna flag also enables it.
+            if (Path.GetExtension(settings.PsmIdentificationPath).Equals(".osmtsv", StringComparison.OrdinalIgnoreCase))
+            {
+                settings.RnaMode = true;
+            }
+
+            if (settings.RnaMode && !settings.Silent)
+            {
+                Console.WriteLine("RNA mode enabled: quantifying oligonucleotides.");
             }
 
             // check to see if experimental design file exists
@@ -188,6 +201,15 @@ namespace CMD
                     Console.WriteLine("Error: " + e.Message);
                 }
                 return;
+            }
+
+            // a gap in the design's numbering is quantified as numbered; say where it is
+            if (!settings.Silent)
+            {
+                foreach (string warning in FlashLfqSettings.GetWarningsInExperimentalDesign(spectraFileInfos))
+                {
+                    Console.WriteLine(warning);
+                }
             }
 
             // set up IDs
